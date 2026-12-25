@@ -6,16 +6,18 @@ A small classification study showing why accuracy can mislead when few customers
 
 The sample has 149 customers, of whom 23 (15%) subscribed.
 
-| Model | Accuracy | Subscribers found (recall) |
-|---|---:|---:|
-| Predict that nobody subscribes | 84.6% | 0% |
-| Excel Solver rule, tested on the data it was fitted to | 87.2% | 26% |
-| Linear discriminant analysis, cross-validated | 85.2% | 17% |
-| The same, treating both classes as equally important | 76.5% | 39% |
+| Model | Accuracy | Subscribers found (recall) | Correct when it says yes (precision) |
+|---|---:|---:|---:|
+| Predict that nobody subscribes | 84.6% | 0% | n/a |
+| Excel Solver rule, tested on the data it was fitted to | 87.2% | 26% | 75% |
+| Linear discriminant analysis | 86.1% | 20% | 66% |
+| The same, treating both classes as equally important | 77.4% | 49% | 34% |
+
+The last two rows are cross-validated and averaged over 50 random splits.
 
 - **High accuracy means little here.** Predicting "no" for everyone already scores 84.6%.
-- **The useful trade-off is recall.** The last model finds more than twice as many subscribers as the standard one, at the cost of more wasted calls.
-- **Account balance has no predictive value in this sample.** All the signal comes from how long the last call lasted.
+- **The useful trade-off is recall.** The last model finds about half the subscribers, against a fifth for the standard one, but two in three of its "yes" calls are wrong.
+- **Account balance adds nothing.** A model using only the length of the last call does slightly better than one using both.
 
 ## The catch
 

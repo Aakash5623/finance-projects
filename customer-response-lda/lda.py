@@ -6,31 +6,40 @@ from pathlib import Path
 
 import pandas as pd
 from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
-from sklearn.metrics import accuracy_score, f1_score, precision_score, recall_score, roc_auc_score
+from sklearn.metrics import accuracy_score, precision_score, recall_score
 from sklearn.model_selection import StratifiedKFold, cross_val_predict
+
+REPEATS = 50  # one split of 149 customers is noisy, so average over many
 
 data = pd.read_csv(Path(__file__).with_name("customers.csv"))
 y = data["subscribed"]
-folds = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
 
 
-def scores(name, predicted):
-    return {"Model": name, "Accuracy": accuracy_score(y, predicted),
+def scores(predicted):
+    return {"Accuracy": accuracy_score(y, predicted),
             "Precision": precision_score(y, predicted, zero_division=0),
-            "Recall": recall_score(y, predicted), "F1": f1_score(y, predicted)}
+            "Recall": recall_score(y, predicted)}
 
 
-rows = [scores("Predict nobody subscribes", 0 * y),
-        # Weight and cutoff found with Excel Solver; balance received a weight of zero
-        scores("Excel Solver rule, same data", (4.224426 * data["call_duration_seconds"] >= 3031.29).astype(int))]
+def cross_validated(columns, priors=None):
+    model = LinearDiscriminantAnalysis(priors=priors)
+    runs = [scores(cross_val_predict(model, data[columns], y,
+                                     cv=StratifiedKFold(5, shuffle=True, random_state=seed)))
+            for seed in range(REPEATS)]
+    return pd.DataFrame(runs).mean().to_dict()
 
-for label, columns in [("balance and call duration", ["balance", "call_duration_seconds"]),
-                       ("balance only", ["balance"])]:
-    for weights, priors in [("", None), (", equal class weights", [0.5, 0.5])]:
-        model = LinearDiscriminantAnalysis(priors=priors)
-        predicted = cross_val_predict(model, data[columns], y, cv=folds)
-        probability = cross_val_predict(model, data[columns], y, cv=folds, method="predict_proba")[:, 1]
-        rows.append({**scores(f"LDA, {label}{weights}", predicted), "ROC AUC": roc_auc_score(y, probability)})
+
+both, duration, balance = ["balance", "call_duration_seconds"], ["call_duration_seconds"], ["balance"]
+equal = [0.5, 0.5]
+table = pd.DataFrame({
+    "Predict nobody subscribes": scores(0 * y),
+    # Weight and cutoff found with Excel Solver, which gave balance a weight of zero
+    "Excel Solver rule, same data": scores((4.224426 * data["call_duration_seconds"] >= 3031.29).astype(int)),
+    "LDA, balance and duration": cross_validated(both),
+    "LDA, balance and duration, equal class weights": cross_validated(both, equal),
+    "LDA, duration only, equal class weights": cross_validated(duration, equal),
+    "LDA, balance only, equal class weights": cross_validated(balance, equal),
+}).T
 
 print(f"{len(data)} customers, {y.sum()} subscribed ({y.mean():.1%})\n")
-print(pd.DataFrame(rows).round(3).to_string(index=False))
+print(table.round(3).to_string())

@@ -34,6 +34,7 @@ How much market risk did five Indian stocks carry, and did they earn the return 
 - One year of daily data, and price returns only, so dividends are left out.
 - Averaging daily returns and multiplying by 252 differs from a buy-and-hold return. Mazagon Dock's compounded return over the period was 164%.
 - The workbook also has a forward-looking view that assumes a 16.58% market return. Under that assumption TVS Motor's gap falls to about zero, so its result depends on the market return chosen.
+- The 6.33% risk-free rate is an assumption. Using 6% or 7% instead would change each alpha by less than one point.
 - Past alpha is not a valuation or a recommendation.
 
 ## Context

@@ -33,7 +33,7 @@ Each model was re-estimated on data to July 2024, then tested on the next 24 mon
 | Model 2, given the actual driver values | 4.62 |
 | Model 3 plus consumer loans | 5.36 |
 
-Model 3 improves on the naive forecast by about 10%. Model 2 fits the past best but forecasts worse, so it is used only for scenarios.
+Model 3's error is about 10% lower than the naive forecast's, but 24 months is too short to be sure the gain is real (Diebold-Mariano p = 0.39). Model 2 fits the past best but forecasts worse, so it is used only for scenarios.
 
 ## From forecast to order
 
@@ -47,8 +47,9 @@ The order is treated as a newsvendor problem: running short costs 0.33 per PEN 1
 
 ## Limits
 
+- **The decision is close.** The recommendation uses Model 2 with assumed electricity growth. Model 3, the better forecaster, gives 3.9% and 2.7% growth and only 4.5% more volume, just under the 5% hurdle for expanding.
 - The electricity link is mostly a pandemic effect. Without those months, its correlation with retail growth falls from 0.70 to 0.06.
-- Model 2's errors are autocorrelated (Durbin-Watson 1.24), so its standard errors are too small.
+- Model 2's errors are autocorrelated (Durbin-Watson 1.24), so its standard errors are too small. With robust errors, electricity, the exchange rate and the policy rate remain significant and consumer loans do not.
 - The fourth-quarter sales base, clearance recovery and 5% hurdle are assumptions.
 
 ## Data and context

@@ -13,6 +13,7 @@ Does optimising a portfolio beat simply splitting the money equally? This compar
 
 - **Diversification did most of the work.** The average stock had 23.6% annual risk, against 14.3% for the equal-weight portfolio.
 - **Optimising added little.** All four portfolios carry almost the same risk. The maximum-return portfolio gained 1.7 points, mainly by holding more ONGC, the year's best performer.
+- **The advantage did not last.** With weights chosen on the first half of the year, the minimum variance portfolio had more risk in the second half than equal weighting (16.5% against 14.5%).
 - **Every portfolio lagged the 7.2% risk-free rate** used in the study, so all the Sharpe ratios are negative.
 
 ## Method
@@ -26,7 +27,7 @@ python portfolios.py
 
 ## Limits
 
-- The weights are chosen and measured on the same year. A real test would choose them on one period and measure them on the next.
+- The table chooses and measures the weights on the same year, which flatters the optimised portfolios.
 - Five stocks and one year is a small sample, and trading costs are ignored.
 
 ## Context

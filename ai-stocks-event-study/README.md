@@ -25,7 +25,7 @@ Moves are abnormal returns on the event day. A positive number means the group m
 
 1. **Event study.** A market model is fitted for each stock and event, using an equal-weighted S&P 500, the KOSPI or the Nifty 50 as the benchmark.
 2. **Significance.** A group move counts only if two separate tests agree (Boehmer-Musumeci-Poulsen and Brown-Warner). On 122 ordinary days this rule raised few false alarms, while a simple t-test raised many.
-3. **Regression.** The result is tested against beta, volatility, size, earlier price moves and region, with standard errors clustered by event. On industry news, partners still moved 2.6 points more than the control group (p = 0.02). For rivals the gap was 3.3 points (p = 0.05).
+3. **Regression.** The result is tested against beta, volatility, size, earlier price moves and region, with standard errors clustered by event. On industry news, partners still moved 2.6 points more than the control group (p = 0.02). For rivals the gap was 3.3 points, just short of the 5% level (p = 0.053).
 4. **Cross-check.** The Excel VBA engine and the Python notebook give the same results for all 789 stock-event pairs.
 
 ## Files

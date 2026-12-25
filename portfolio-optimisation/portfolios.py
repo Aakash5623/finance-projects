@@ -66,3 +66,11 @@ closed_form = np.linalg.solve(cov, np.ones(n))
 closed_form /= closed_form.sum()
 print("\nLargest gap to closed-form minimum variance weights:",
       f"{np.abs(closed_form - portfolios['Minimum variance']).max():.1e}")
+
+# Out-of-sample test: choose weights on the first half, measure risk on the second
+half = days // 2
+cov = stocks.iloc[:half].cov(ddof=0).to_numpy()
+first_half_weights = optimise(annual_risk)
+cov = stocks.iloc[half:].cov(ddof=0).to_numpy()
+print(f"\nSecond-half risk: equal weight {annual_risk(equal):.1%}, "
+      f"minimum variance chosen on the first half {annual_risk(first_half_weights):.1%}")

@@ -1,22 +1,31 @@
 # Does Bitcoin move the S&P 500 or gold?
 
-A time-series study in R of whether Bitcoin's returns and volatility carry over into US equities and gold, using data from January 2018 to February 2026.
+A time-series study in R of whether Bitcoin's returns and volatility carry over into US equities and gold, from January 2018 to February 2026.
 
-## Results
+## Answer
 
-| Question | Method | Finding |
-|---|---|---|
-| Do Bitcoin returns lead S&P 500 returns? | Weekly VAR with two lags, Granger causality test | Yes (F = 11.4, p < 0.001). There is no significant effect in the other direction |
-| Does Bitcoin add to S&P 500 volatility? | GARCH(1,1) with squared Bitcoin returns in the variance equation | No significant effect (p about 0.99) |
-| Does gold react to Bitcoin? | Regression on the previous day's Bitcoin return, robust standard errors | No significant effect (p > 0.25) |
+There is little reliable evidence that it does. A standard test says Bitcoin's weekly returns predict the S&P 500, but the result does not survive closer checks.
 
-Bitcoin and equities appear linked through returns, not through volatility. S&P 500 volatility is highly persistent (alpha + beta is about 0.99), so it is explained mainly by its own past.
+| Weekly sample | Standard test, p-value | Robust test, p-value |
+|---|---:|---:|
+| Full sample, 423 weeks | < 0.001 | 0.10 |
+| Without the 2020 crash | 0.05 | 0.11 |
+| 2018 to 2021 | < 0.001 | 0.13 |
+| 2022 to 2026 | 0.45 | 0.52 |
 
-## Data
+The test asks whether past Bitcoin returns help predict the S&P 500 (Granger causality). The robust version allows for volatility that changes over time, which is normal in market data. There is no sign of an effect after 2021, or from the S&P 500 to Bitcoin.
 
-Daily prices for BTC-USD, the S&P 500 (^GSPC) and gold futures (GC=F) from Yahoo Finance, converted to log returns. This gives 2,044 daily and 425 weekly observations. The script downloads the data, so no data file is stored here.
+- **Volatility:** adding Bitcoin's previous-day squared return to a GARCH(1,1) model of the S&P 500 does not improve the fit.
+- **Gold:** the previous day's Bitcoin return does not predict gold (p = 0.46).
 
-## Run it
+## Two choices that matter
+
+- **Weekend returns.** Bitcoin trades every day and the S&P 500 does not. Prices are lined up before returns are calculated, so Bitcoin's weekend moves are kept.
+- **Robust tests.** Market volatility is uneven, so the standard test overstates its own precision. Relying on it would have reversed the conclusion.
+
+## Data and code
+
+Daily prices for BTC-USD, the S&P 500 (^GSPC) and gold futures (GC=F) come from Yahoo Finance. [analysis.R](analysis.R) downloads them, so no data is stored here.
 
 ```r
 install.packages(c("quantmod", "vars", "rugarch", "lmtest", "sandwich"))
@@ -25,10 +34,9 @@ source("analysis.R")
 
 ## Limits
 
-- Granger causality shows that Bitcoin returns help predict equity returns. It does not prove that one causes the other.
-- The sample includes March 2020, when most assets fell together, so a few extreme weeks may drive the result. Testing it without that period is the natural next step.
-- Yahoo Finance revises past prices, so a new run may differ slightly.
+- Yahoo's daily Bitcoin price is taken a few hours after the US stock market closes, so the two series are not measured at the same moment.
+- Granger causality is about prediction. It does not prove that one market moves another.
 
 ## Context
 
-Individual MBA econometrics assignment at IIM Bodh Gaya, February 2026. The results come from the original report; the script has since been tidied.
+Individual MBA econometrics assignment at IIM Bodh Gaya, February 2026, later revised with the checks above.
